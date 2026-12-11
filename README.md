@@ -18,6 +18,10 @@ Set these before the prompt is drawn; they are read on every prompt.
 |---|---|---|
 | `PR_GIT_STASH_SYMBOL` | `≡` (U+2261, identical to) | Symbol before the number |
 
+## Limitations
+
+Repositories that use the reftable ref backend (`git init --ref-format=reftable`) have no `logs/refs/stash` file, so the segment stays hidden there. Reading the stash would need a `git` fork on every prompt.
+
 ## Installation
 
 ### This plugin depends on [zsh-colors](https://github.com/zpm-zsh/colors)

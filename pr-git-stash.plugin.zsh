@@ -67,5 +67,4 @@ function _pr_git_stash() {
 
 autoload -Uz add-zsh-hook
 add-zsh-hook precmd _pr_git_stash
-add-zsh-hook chpwd _pr_git_stash
 _pr_git_stash
