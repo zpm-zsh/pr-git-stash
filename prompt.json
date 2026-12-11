@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "plugin": "zpm-zsh/pr-git-stash",
+  "name": "Git stash",
+  "description": "Number of git stash entries in the current repository.",
+  "target": "segment",
+  "variable": "pr_git_stash",
+  "async": true,
+  "requires": {
+    "plugins": [
+      "zpm-zsh/colors"
+    ],
+    "commands": []
+  },
+  "settings": {
+    "PR_GIT_STASH_SYMBOL": {
+      "type": "string",
+      "default": "≡",
+      "description": "Symbol before the number of stash entries."
+    }
+  },
+  "variants": [
+    {
+      "id": "stash",
+      "description": "The repository has stash entries: symbol and count in yellow.",
+      "when": {
+        "stash": true
+      },
+      "sample": [
+        {
+          "text": "{PR_GIT_STASH_SYMBOL} 2",
+          "style": [
+            "yellow",
+            "bold"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hidden",
+      "description": "Not in a repository or the stash is empty.",
+      "sample": []
+    }
+  ]
+}
